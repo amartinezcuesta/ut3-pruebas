@@ -46,5 +46,12 @@ class ClaseDirigidaTest {
         assertThrows(IllegalArgumentException.class, () -> new ClaseDirigida("Spinning", aforo));
     }
 
+    @Test
+    @DisplayName("Un socio con la cuota sin pagar no entra a las clases")
+    void socioSinCuotaAlDiaNoEntra() {
+        Socio Pedro = new Socio("S-002", "Pedro", false);
+        boolean inscrito = spinning.inscribir(Pedro); // Actuar
+        assertFalse(inscrito); // Comprobar
+    }
 
 }
